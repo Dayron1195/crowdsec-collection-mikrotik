@@ -1,0 +1,11 @@
+type: leaky
+name: custom/mikrotik-portscan
+description: "Detecta escaneo de puertos en MikroTik"
+filter: "evt.Meta.log_type == 'mikrotik_port_scan'"
+leakspeed: "20s"
+capacity: 10
+groupby: "evt.Meta.source_ip"
+blackhole: 5m
+labels:
+  service: mikrotik
+  remediation: true

@@ -1,0 +1,16 @@
+name: custom/mikrotik
+description: "Protección completa para routers MikroTik (Winbox, SSH, Port-Scan)"
+author: Dayron1195
+version: "1.0.0"
+tags:
+  - mikrotik
+  - router
+  - firewall
+  - winbox
+
+parsers:
+  - custom/mikrotik-parser
+
+scenarios:
+  - custom/mikrotik-bruteforce
+  - custom/mikrotik-portscan

@@ -1,0 +1,4 @@
+name: custom-mikrotik-hub
+description: "Colección CrowdSec para proteger routers MikroTik"
+maintainers:
+  - github: Dayron1195

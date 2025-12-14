@@ -1,0 +1,11 @@
+type: leaky
+name: custom/mikrotik-bruteforce
+description: "Detecta fuerza bruta en MikroTik (Winbox / API / SSH)"
+filter: "evt.Meta.log_type == 'mikrotik_login_failure'"
+leakspeed: "10s"
+capacity: 5
+groupby: "evt.Meta.source_ip"
+blackhole: 1m
+labels:
+  service: mikrotik
+  remediation: true

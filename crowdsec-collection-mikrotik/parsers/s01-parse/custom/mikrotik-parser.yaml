@@ -1,0 +1,31 @@
+name: custom/mikrotik-parser
+description: "Parsea logs de MikroTik (login failure y port-scan)"
+filter: "evt.Parsed.program == 'mikrotik' || evt.Meta.service == 'mikrotik'"
+onsuccess: next_stage
+nodes:
+  # ───────── LOGIN FAILURE ─────────
+  - grok:
+      pattern: "^%{SYSLOGTIMESTAMP:timestamp} %{HOSTNAME:device_name} login failure for user %{USERNAME:target_user} from %{IP:source_ip} via %{WORD:protocol}"
+      apply_on: Line.Raw
+      statics:
+        - meta: log_type
+          value: mikrotik_login_failure
+        - meta: source_ip
+          expression: "evt.Parsed.source_ip"
+        - meta: target_user
+          expression: "evt.Parsed.target_user"
+        - target: evt.StrTime
+          expression: "evt.Parsed.timestamp"
+      # ───────── PORT SCAN ─────────
+  - grok:
+      pattern: "^%{SYSLOGTIMESTAMP:timestamp} %{HOSTNAME:device_name} Crowdsec: port-scan input: .*? %{IP:source_ip}:%{INT:source_port}->%{IP:target_ip}:%{INT:target_port}"
+      apply_on: Line.Raw
+      statics:
+        - meta: log_type
+          value: mikrotik_port_scan
+        - meta: source_ip
+          expression: "evt.Parsed.source_ip"
+        - meta: target_port
+          expression: "evt.Parsed.target_port"
+        - target: evt.StrTime
+          expression: "evt.Parsed.timestamp"
