@@ -1,13 +1,14 @@
 # CrowdSec MikroTik Collection
 
-Colección personalizada para proteger routers MikroTik version 7.20.6.
+## What does it detect?
+- Winbox brute-force attacks
+- SSH brute-force
+- Port scanning
 
-## Incluye
-- Parser de logs RouterOS
-- Detección de fuerza bruta (Winbox / SSH)
-- Detección de escaneo de puertos
+## Supported MikroTik versions
+- RouterOS v6.x
+- RouterOS v7.x
 
-## Instalación
-```bash
-cscli collections install custom/mikrotik
-systemctl reload crowdsec
+## Log examples
+```log
+Dec 14 12:38:43 router login failure for user admin from 1.2.3.4 via winbox
